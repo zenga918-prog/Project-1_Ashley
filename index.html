@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorge Luis Borges — Non-linear Space</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:#000;
+  color:white;
+  font-family:"Inter", sans-serif;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.author-section{
+  text-align:center;
+}
+
+.author-photo{
+  width:180px;
+  height:300px;
+  border-radius:50%;
+  object-fit:cover;
+  filter:grayscale(100%) contrast(110%) brightness(95%);
+  margin-bottom:32px;
+}
+
+.author-name{
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+.author-text{
+  max-width:420px;
+  font-size:16px;
+  line-height:1.7;
+  opacity:.6;
+}
+
+.stories-section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:row;
+  gap:140px;
+}
+
+.story{
+  text-decoration:none;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+
+.circle{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  border:2px solid #3b5cff;
+  opacity:.35;
+  transition:.6s;
+  animation:rotate 50s linear infinite;
+}
+
+.labyrinth{
+  font-family:monospace;
+  font-size:16px;
+  line-height:1.4;
+  letter-spacing:.15em;
+  color:#e4e40e;
+  opacity:.35;
+  transition:.6s;
+}
+
+.matrix{
+  width:160px;
+  height:200px;
+  position:relative;
+  opacity:.35;
+  transition:.6s;
+}
+
+.vertical{
+  position:absolute;
+  width:2px;
+  height:160px;
+  left:50%;
+  top:20px;
+  transform:translateX(-50%);
+  background:#6fa36a;
+}
+
+.h-line{
+  position:absolute;
+  width:120px;
+  height:2px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#6fa36a;
+}
+
+.h-line.top{
+  top:80px;
+}
+
+.h-line.bottom{
+  top:130px;
+}
+
+
+.story:hover .circle,
+.story:hover .labyrinth,
+.story:hover .matrix{
+  opacity:1;
+  transform:scale(1.06);
+}
+
+
+.story:hover .circle{
+  box-shadow:0 0 40px #3b5cff;
+}
+
+.story:hover .labyrinth{
+  box-shadow:0 0 40px #e4e40e;
+  animation:breathe 6s infinite ease-in-out;
+}
+
+
+.story:hover .matrix{
+  filter: drop-shadow(0 0 20px #6fa36a)
+          drop-shadow(0 0 40px #6fa36a);
+}
+
+
+
+@keyframes rotate{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+@keyframes breathe{
+  0%{opacity:.4;}
+  50%{opacity:.8;}
+  100%{opacity:.4;}
+}
+
+.scroll-indicator{
+  position:fixed;
+  right:40px;
+  top:50%;
+  transform:translateY(-50%);
+  height:140px;
+  width:10px;
+}
+
+.scroll-track{
+  position:absolute;
+  left:50%;
+  width:2px;
+  height:140px;
+  background:white;
+  opacity:.2;
+  transform:translateX(-50%);
+}
+
+.scroll-dot{
+  position:absolute;
+  left:50%;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  transform:translateX(-50%);
+}
+
+</style>
+</head>
+<body>
+
+<section class="author-section">
+
+  <img src="borges.jpg" class="author-photo">
+
+  <div class="author-name">
+    Jorge Luis Borges
+  </div>
+
+  <div class="author-text">
+    Argentine writer, librarian, and architect of infinite stories.
+    His fiction dissolves time, authorship, and reality itself.
+  </div>
+
+</section>
+
+<section class="stories-section">
+
+  <a href="The Circular Ruins.html" class="story">
+    <div class="circle"></div>
+  </a>
+
+  <a href="2story.html" class="story">
+    <pre class="labyrinth">
+┌────────┐
+│ ┌────┐ │
+│ │ ┌┐ │ │
+│ │ └┘ │ │
+│ └────┘ │
+└────────┘</pre>
+  </a>
+
+  <a href="3story.html" class="story">
+    <div class="matrix">
+      <div class="vertical"></div>
+      <div class="h-line top"></div>
+      <div class="h-line bottom"></div>
+    </div>
+  </a>
+
+</section>
+
+<div class="scroll-indicator">
+  <div class="scroll-track"></div>
+  <div class="scroll-dot" id="dot"></div>
+</div>
+
+<script>
+
+const dot = document.getElementById("dot");
+
+window.addEventListener("scroll", () => {
+
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+
+  const percent = scrollTop / docHeight;
+
+  dot.style.top = percent * 134 + "px";
+
+});
+
+</script>
+
+</body>
+</html>
